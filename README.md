@@ -2,7 +2,29 @@ Random-Image-Api
 ========
 ![license]
 ![GitHub repo size]
+[![Rewritten in Go](https://img.shields.io/badge/Rewritten%20in-Go-00ADD8?logo=go)](https://github.com/noisky/random-image-go)
+![Status](https://img.shields.io/badge/Status-Archived-lightgrey)
 
+> [!IMPORTANT]
+> **项目重构与迁移通知**
+>
+> 本项目（Java / Spring Boot 版本）已停止维护，现已使用 **Go** 全面重构为新项目：**[noisky/random-image-go](https://github.com/noisky/random-image-go)**。
+>
+> 新版本更轻量且零配置开跑，推荐新老用户直接前往新仓库使用。
+
+### 新旧版本对比
+
+| 维度 | 旧版（Random-Image-Api） | 新版（[random-image-go](https://github.com/noisky/random-image-go)） |
+| :--- | :--- | :--- |
+| 技术栈与部署 | Java / Spring Boot（依赖 JVM） | Go 单二进制 / Docker，零配置直接运行 |
+| 数据与热更新 | `list/*.txt`，修改后需手动调用 `/flush` | `data/groups/*.json`，改文件自动热更新，异常自动保底 |
+| 接口能力 | `/random/{images}`、`/today/{images}` | 兼容原路径，新增 `HEAD` 与 `?format=json` 输出 |
+| 防盗链 | 仅基础 `domains.txt` 白名单 | 支持空 Referer 开关、分组放行、403 或提示图跳转 |
+| 统计与首页 | 仅静态页，统计未实现 | 内置实时状态首页、调用统计（`stats.json`）与趋势图 |
+
+---
+
+## 旧版文档（Java / Spring Boot，已停止维护）
 
 Random-Image-Api 一个能够获取随机图片的 Api，基于 Spring Boot 构建
 
@@ -76,11 +98,11 @@ http://localhost:9090/index.html
 - 域名白名单访问，未授权的域名访问会跳转到未授权页面
 
 
-### TODO：
+### 历史 TODO（已停止更新）：
 
 - 提供本地图片的随机访问
 
-- 接口调用统计
+- ~~接口调用统计~~（已在新版 [random-image-go](https://github.com/noisky/random-image-go) 中实现）
 
 
 [license]:https://img.shields.io/github/license/noisky/Random-Image-Api?color=blue
